@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VÉRTICE — Perfumaria de Nicho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f;
+    --ink-soft:#211d17;
+    --parchment:#ece5d8;
+    --amber:#b5763a;
+    --amber-bright:#d99a5b;
+    --olive:#5c5940;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body{
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .serif{ font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+  img, svg{ max-width: 100%; display:block; }
+  a{ color: inherit; }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 6vw; }
+
+  /* NAV */
+  header{
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    background: rgba(21,19,15,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(236,229,216,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 1.3rem 6vw;
+  }
+  .brand{ font-family:'Cormorant Garamond', serif; font-size:1.5rem; letter-spacing:0.12em; }
+  .brand span{ color: var(--amber-bright); }
+  .navlinks{ display:flex; gap:2.4rem; font-size:0.92rem; }
+  .navlinks a{ text-decoration:none; opacity:0.75; transition: opacity 0.2s; }
+  .navlinks a:hover{ opacity:1; }
+  .cart-btn{
+    border:1px solid rgba(236,229,216,0.3); background:none; color:var(--parchment);
+    padding:0.5rem 1.2rem; border-radius:999px; font-family:'Jost'; font-size:0.85rem;
+    cursor:pointer; position:relative;
+  }
+  .cart-count{
+    position:absolute; top:-8px; right:-8px; background:var(--amber-bright); color:var(--ink);
+    font-size:0.7rem; width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .menu-toggle{ display:none; background:none; border:none; color:var(--parchment); font-size:1.6rem; cursor:pointer; }
+
+  /* HERO */
+  .hero{
+    min-height: 88vh; display:flex; align-items:center; position:relative;
+    padding: 4rem 6vw 3rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 30%, rgba(181,118,58,0.22), transparent 65%),
+      var(--ink);
+  }
+  .hero-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items:center; width:100%; max-width:1180px; margin:0 auto; }
+  .hero-eyebrow{ color: var(--amber-bright); font-size:0.85rem; letter-spacing:0.08em; margin-bottom:1.2rem; }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+    line-height: 1.05;
+    max-width: 12ch;
+  }
+  .hero p{
+    max-width: 42ch; margin-top: 1.6rem; color: rgba(236,229,216,0.75); font-size:1.05rem;
+  }
+  .hero-cta{ margin-top:2.4rem; display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn{
+    font-family:'Jost'; font-size:0.9rem; padding:0.9rem 1.8rem; border-radius:2px;
+    cursor:pointer; text-decoration:none; display:inline-block; transition: transform 0.15s ease;
+  }
+  .btn-primary{ background: var(--amber-bright); color: var(--ink); border:none; }
+  .btn-ghost{ background:none; border:1px solid rgba(236,229,216,0.35); color:var(--parchment); }
+  .btn:hover{ transform: translateY(-2px); }
+
+  .flask{
+    position:relative; aspect-ratio: 3/4; border-radius: 4px;
+    background: linear-gradient(160deg, #2a251c, #171410 70%);
+    display:flex; align-items:center; justify-content:center;
+    border: 1px solid rgba(236,229,216,0.08);
+  }
+  .flask::before{
+    content:''; position:absolute; inset:14%;
+    border: 1px solid rgba(217,154,91,0.35);
+    border-radius: 2px;
+  }
+  .flask-label{ text-align:center; }
+  .flask-label .num{ font-family:'Cormorant Garamond'; font-size:3.2rem; color: var(--amber-bright); }
+  .flask-label .name{ letter-spacing:0.15em; font-size:0.8rem; margin-top:0.4rem; }
+
+  /* SECTION HEADS */
+  .section{ padding: 6.5rem 0; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; margin-bottom:3rem; flex-wrap:wrap; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  .section-head p{ max-width:36ch; color: rgba(236,229,216,0.65); font-size:0.95rem; }
+
+  /* COLLECTION GRID */
+  .collection{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem;
+  }
+  .fragrance-card{
+    background: var(--ink-soft); border: 1px solid rgba(236,229,216,0.06);
+    padding: 1.8rem; display:flex; flex-direction:column; gap:1.2rem;
+    transition: border-color 0.2s ease;
+  }
+  .fragrance-card:hover{ border-color: rgba(217,154,91,0.4); }
+  .card-visual{
+    aspect-ratio: 4/5; background: linear-gradient(150deg, #2c2620, #17140f 75%);
+    display:flex; align-items:center; justify-content:center; border-radius:2px;
+  }
+  .card-visual .num{ font-family:'Cormorant Garamond'; font-size:2.4rem; color: rgba(217,154,91,0.55); }
+  .card-name{ font-size:1.5rem; }
+  .card-notes{ font-size:0.85rem; color: rgba(236,229,216,0.55); letter-spacing:0.02em; }
+  .card-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+  .card-price{ font-family:'Cormorant Garamond'; font-size:1.3rem; color: var(--amber-bright); }
+  .add-btn{
+    background:none; border:1px solid rgba(236,229,216,0.3); color:var(--parchment);
+    padding:0.5rem 1rem; font-size:0.8rem; cursor:pointer; border-radius:2px; transition: all 0.2s;
+  }
+  .add-btn:hover{ background: var(--amber-bright); color:var(--ink); border-color: var(--amber-bright); }
+
+  /* STORY */
+  .story{
+    background: var(--ink-soft);
+  }
+  .story-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:4rem; align-items:center; }
+  .story-visual{
+    aspect-ratio: 1/1; background: radial-gradient(circle at 40% 30%, rgba(181,118,58,0.3), transparent 60%), #201b14;
+    border-radius: 4px;
+  }
+  .story h2{ font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom:1.4rem; }
+  .story p{ color: rgba(236,229,216,0.72); max-width: 46ch; margin-bottom:1rem; }
+  .story-stats{ display:flex; gap:2.5rem; margin-top:2rem; }
+  .stat .n{ font-family:'Cormorant Garamond'; font-size:2.2rem; color: var(--amber-bright); }
+  .stat .l{ font-size:0.8rem; color: rgba(236,229,216,0.55); }
+
+  /* NEWSLETTER */
+  .newsletter{ text-align:center; }
+  .newsletter h2{ font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin-bottom:1rem; }
+  .newsletter p{ color: rgba(236,229,216,0.65); max-width:44ch; margin: 0 auto 2rem; }
+  .news-form{ display:flex; gap:0.8rem; max-width:440px; margin:0 auto; flex-wrap:wrap; justify-content:center; }
+  .news-form input{
+    flex:1; min-width:220px; background:none; border:1px solid rgba(236,229,216,0.3);
+    padding:0.9rem 1.1rem; color:var(--parchment); font-family:'Jost'; border-radius:2px;
+  }
+  .news-form input::placeholder{ color: rgba(236,229,216,0.4); }
+  .news-msg{ margin-top:1rem; font-size:0.9rem; color: var(--amber-bright); min-height:1.2rem; }
+
+  /* FOOTER */
+  footer{ border-top:1px solid rgba(236,229,216,0.08); padding: 3rem 6vw 2.5rem; }
+  .footer-grid{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:2rem; max-width:1180px; margin:0 auto; }
+  .footer-grid .brand{ margin-bottom:0.6rem; }
+  .footer-col p, .footer-col a{ display:block; font-size:0.85rem; color: rgba(236,229,216,0.55); text-decoration:none; margin-bottom:0.5rem; }
+  .footer-col h4{ font-size:0.8rem; letter-spacing:0.05em; margin-bottom:0.9rem; color: rgba(236,229,216,0.85); font-weight:400; }
+  .footer-bottom{ text-align:center; margin-top:2.5rem; font-size:0.78rem; color: rgba(236,229,216,0.35); }
+
+  /* CART DRAWER */
+  .cart-drawer{
+    position: fixed; top:0; right:0; height:100%; width: min(380px, 90vw);
+    background: var(--ink-soft); border-left:1px solid rgba(236,229,216,0.1);
+    transform: translateX(100%); transition: transform 0.3s ease; z-index: 100;
+    display:flex; flex-direction:column; padding: 2rem 1.6rem;
+    padding-top: calc(2rem + env(safe-area-inset-top, 0px));
+  }
+  .cart-drawer.open{ transform: translateX(0); }
+  .cart-drawer-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1.6rem; }
+  .cart-drawer-head button{ background:none; border:none; color:var(--parchment); font-size:1.4rem; cursor:pointer; }
+  #cart-items{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+  .cart-item{ display:flex; justify-content:space-between; font-size:0.9rem; border-bottom:1px solid rgba(236,229,216,0.08); padding-bottom:0.8rem; }
+  .cart-empty{ color: rgba(236,229,216,0.5); font-size:0.9rem; text-align:center; margin-top:2rem; }
+  .cart-total{ display:flex; justify-content:space-between; padding-top:1.2rem; border-top:1px solid rgba(236,229,216,0.15); font-family:'Cormorant Garamond'; font-size:1.3rem; }
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.5); opacity:0; pointer-events:none;
+    transition: opacity 0.3s ease; z-index:90;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .flask{ max-width: 280px; margin: 0 auto; }
+    .navlinks{ display:none; }
+    .menu-toggle{ display:block; }
+    .collection{ grid-template-columns: 1fr 1fr; }
+    .story-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px){
+    .collection{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">VÉRT<span>I</span>CE</div>
+    <div class="navlinks">
+      <a href="#colecao">Coleção</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <button class="cart-btn" id="cart-toggle">
+      Sacola <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Perfumaria autoral, edições limitadas</div>
+      <h1>Fragrâncias que não se encontram em qualquer lugar.</h1>
+      <p>Cada frasco é destilado em pequenos lotes, com matérias-primas raras e uma história própria. Nada de fórmulas em massa.</p>
+      <div class="hero-cta">
+        <a href="#colecao" class="btn btn-primary">Ver coleção</a>
+        <a href="#historia" class="btn btn-ghost">Conhecer o ateliê</a>
+      </div>
+    </div>
+    <div class="flask">
+      <div class="flask-label">
+        <div class="num">Nº 07</div>
+        <div class="name">FUMÉE DE BOIS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="colecao">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>A coleção atual</h2>
+      <p>Seis fragrâncias, cada uma numerada e produzida em lotes de 200 unidades.</p>
+    </div>
+    <div class="collection" id="collection"></div>
+  </div>
+</section>
+
+<section class="section story" id="historia">
+  <div class="wrap story-grid">
+    <div class="story-visual"></div>
+    <div>
+      <h2>Feito à mão, frasco por frasco</h2>
+      <p>A Vértice nasceu de um ateliê pequeno, onde cada essência é composta manualmente antes de ser macerada por semanas. Não seguimos tendência — perseguimos uma ideia até ela virar cheiro.</p>
+      <p>Trabalhamos com fornecedores diretos de matérias-primas raras: resinas do Omã, íris da Toscana, âmbar cinza autêntico.</p>
+      <div class="story-stats">
+        <div class="stat"><div class="n">6</div><div class="l">fragrâncias ativas</div></div>
+        <div class="stat"><div class="n">200</div><div class="l">unidades por lote</div></div>
+        <div class="stat"><div class="n">18</div><div class="l">meses de maceração média</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section newsletter" id="contato">
+  <div class="wrap">
+    <h2>Seja avisado no próximo lote</h2>
+    <p>Cada edição esgota rápido. Deixe seu e-mail e avisamos antes do lançamento.</p>
+    <form class="news-form" id="news-form">
+      <input type="email" placeholder="seu@email.com" required id="news-email">
+      <button type="submit" class="btn btn-primary">Quero ser avisado</button>
+    </form>
+    <div class="news-msg" id="news-msg"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="brand">VÉRT<span style="color:var(--amber-bright)">I</span>CE</div>
+      <p style="max-width:26ch; margin-top:0.6rem;">Perfumaria de nicho, produzida em pequenos lotes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Loja</h4>
+      <a href="#colecao">Coleção</a>
+      <a href="#historia">Nossa história</a>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <a href="mailto:contato@vertice.com">contato@vertice.com</a>
+      <a href="#contato">Fale conosco</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Vértice Perfumaria. Todos os direitos reservados.</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3 class="serif">Sua sacola</h3>
+    <button id="cart-close">&times;</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span id="cart-total-value">R$ 0</span>
+  </div>
+</aside>
+
+<script>
+  const fragrances = [
+    { num: '01', name: 'Fumée de Bois', notes: 'fumaça, cedro, vetiver', price: 429 },
+    { num: '02', name: 'Iris Nocturne', notes: 'íris, almíscar branco, ambreta', price: 389 },
+    { num: '03', name: 'Ambre Gris', notes: 'âmbar cinza, baunilha, labdanum', price: 459 },
+    { num: '04', name: 'Cuir Sauvage', notes: 'couro, cardamomo, fumo doce', price: 469 },
+    { num: '05', name: 'Fleur de Sel', notes: 'sal marinho, jasmim, algas', price: 399 },
+    { num: '06', name: 'Résine Noire', notes: 'resina, incenso, patchouli', price: 439 },
+  ];
+
+  const collectionEl = document.getElementById('collection');
+  fragrances.forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'fragrance-card';
+    card.innerHTML = `
+      <div class="card-visual"><div class="num">Nº ${f.num}</div></div>
+      <div class="card-name serif">${f.name}</div>
+      <div class="card-notes">${f.notes}</div>
+      <div class="card-footer">
+        <div class="card-price">R$ ${f.price}</div>
+        <button class="add-btn" data-index="${i}">Adicionar</button>
+      </div>
+    `;
+    collectionEl.appendChild(card);
+  });
+
+  // carrinho
+  let cart = [];
+  const cartDrawer = document.getElementById('cart-drawer');
+  const overlay = document.getElementById('overlay');
+  const cartCount = document.getElementById('cart-count');
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total-value');
+
+  function renderCart(){
+    cartCount.textContent = cart.length;
+    if(cart.length === 0){
+      cartItemsEl.innerHTML = '<div class="cart-empty">Sua sacola está vazia.</div>';
+    } else {
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <span>R$ ${item.price}</span>
+        </div>
+      `).join('');
+    }
+    const total = cart.reduce((sum, i) => sum + i.price, 0);
+    cartTotalEl.textContent = 'R$ ' + total;
+  }
+
+  collectionEl.addEventListener('click', (e) => {
+    if(e.target.classList.contains('add-btn')){
+      const idx = e.target.dataset.index;
+      cart.push(fragrances[idx]);
+      renderCart();
+      openCart();
+    }
+  });
+
+  function openCart(){
+    cartDrawer.classList.add('open');
+    overlay.classList.add('show');
+  }
+  function closeCart(){
+    cartDrawer.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+
+  document.getElementById('cart-toggle').addEventListener('click', openCart);
+  document.getElementById('cart-close').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+
+  // newsletter
+  document.getElementById('news-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('news-msg').textContent = 'Pronto! Você será avisado no próximo lote.';
+    document.getElementById('news-email').value = '';
+  });
+
+  renderCart();
+</script>
+
+</body>
+</html>
