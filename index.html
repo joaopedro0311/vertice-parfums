@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VÉRTICE — Perfumaria de Nicho</title>
+<title>VÉRTICE — Perfumes</title>
+<meta name="description" content="Os perfumes mais desejados do mundo, com frete grátis acima de R$ 499.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -201,18 +202,48 @@
   @media (max-width: 540px){
     .collection{ grid-template-columns: 1fr; }
   }
+
+  /* MELHORIAS */
+  .announce{background:var(--amber);color:var(--ink);text-align:center;font-size:0.82rem;padding:0.5rem 6vw;font-weight:400}
+  .menu-toggle{margin-left:auto;margin-right:1rem}
+  .navlinks.open{display:flex;flex-direction:column;gap:1.2rem;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:1.4rem 6vw;border-bottom:1px solid rgba(236,229,216,0.1)}
+  .chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2rem}
+  .chip{background:none;border:1px solid rgba(236,229,216,0.25);color:var(--parchment);padding:0.45rem 1.1rem;border-radius:999px;font-family:'Jost';font-size:0.85rem;cursor:pointer}
+  .chip.on{background:var(--amber-bright);border-color:var(--amber-bright);color:var(--ink)}
+  .fragrance-card{position:relative}
+  .tag{position:absolute;top:2.4rem;left:2.4rem;z-index:2;background:var(--ink);color:var(--amber-bright);font-size:0.75rem;padding:0.2rem 0.7rem;border-radius:999px}
+  .card-brand{font-size:0.85rem;color:var(--amber-bright);margin-bottom:-0.8rem}
+  .card-visual{overflow:hidden}
+  .card-visual.photo{background:#efe9de}
+  .card-visual img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+  .bottle{width:46%}
+  .card-inst{font-size:0.78rem;color:rgba(236,229,216,0.5)}
+  .ship{font-size:0.82rem;color:rgba(236,229,216,0.75);margin-bottom:1rem}
+  .ship .bar{height:4px;background:rgba(236,229,216,0.12);margin-top:0.5rem;border-radius:2px}
+  .ship .bar i{display:block;height:100%;background:var(--amber-bright);border-radius:2px;transition:width 0.3s}
+  .cart-item{align-items:center;gap:0.8rem}
+  .cart-item .nm{flex:1}
+  .qty{display:flex;align-items:center;gap:0.5rem}
+  .qty button{background:none;border:1px solid rgba(236,229,216,0.3);color:var(--parchment);width:26px;height:26px;border-radius:50%;cursor:pointer}
+  .checkout{width:100%;margin-top:1rem;text-align:center;border:none;cursor:pointer}
+  .checkout:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+  .toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,120px);background:var(--parchment);color:var(--ink);padding:0.7rem 1.4rem;border-radius:999px;font-size:0.88rem;transition:transform 0.3s;z-index:120}
+  .toast.show{transform:translate(-50%,0)}
+  :focus-visible{outline:2px solid var(--amber-bright);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<div class="announce">Frete grátis acima de R$ 499 · em até 10x sem juros</div>
 <header>
   <nav>
     <div class="brand">VÉRT<span>I</span>CE</div>
     <div class="navlinks">
-      <a href="#colecao">Coleção</a>
-      <a href="#historia">Nossa história</a>
+      <a href="#classicos">Perfumes</a>
       <a href="#contato">Contato</a>
     </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
     <button class="cart-btn" id="cart-toggle">
       Sacola <span class="cart-count" id="cart-count">0</span>
     </button>
@@ -222,53 +253,43 @@
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <div class="hero-eyebrow">Perfumaria autoral, edições limitadas</div>
-      <h1>Fragrâncias que não se encontram em qualquer lugar.</h1>
-      <p>Cada frasco é destilado em pequenos lotes, com matérias-primas raras e uma história própria. Nada de fórmulas em massa.</p>
+      <div class="hero-eyebrow">Os perfumes mais desejados</div>
+      <h1>Os perfumes que você já quer usar.</h1>
+      <p>Escolha seus favoritos, monte a sacola e finalize o pedido pelo WhatsApp.</p>
       <div class="hero-cta">
-        <a href="#colecao" class="btn btn-primary">Ver coleção</a>
-        <a href="#historia" class="btn btn-ghost">Conhecer o ateliê</a>
+        <a href="#classicos" class="btn btn-primary">Ver perfumes</a>
+        <a href="#contato" class="btn btn-ghost">Fale conosco</a>
       </div>
     </div>
     <div class="flask">
       <div class="flask-label">
-        <div class="num">Nº 07</div>
-        <div class="name">FUMÉE DE BOIS</div>
+        <div class="num">Sauvage</div>
+        <div class="name">DIOR</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="colecao">
+<section class="section" id="classicos">
   <div class="wrap">
     <div class="section-head">
-      <h2>A coleção atual</h2>
-      <p>Seis fragrâncias, cada uma numerada e produzida em lotes de 200 unidades.</p>
+      <h2>Os clássicos que todo mundo procura</h2>
+      <p>Perfumes conhecidos, para quem quer acertar na escolha.</p>
     </div>
-    <div class="collection" id="collection"></div>
-  </div>
-</section>
-
-<section class="section story" id="historia">
-  <div class="wrap story-grid">
-    <div class="story-visual"></div>
-    <div>
-      <h2>Feito à mão, frasco por frasco</h2>
-      <p>A Vértice nasceu de um ateliê pequeno, onde cada essência é composta manualmente antes de ser macerada por semanas. Não seguimos tendência — perseguimos uma ideia até ela virar cheiro.</p>
-      <p>Trabalhamos com fornecedores diretos de matérias-primas raras: resinas do Omã, íris da Toscana, âmbar cinza autêntico.</p>
-      <div class="story-stats">
-        <div class="stat"><div class="n">6</div><div class="l">fragrâncias ativas</div></div>
-        <div class="stat"><div class="n">200</div><div class="l">unidades por lote</div></div>
-        <div class="stat"><div class="n">18</div><div class="l">meses de maceração média</div></div>
-      </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-g="all">Todos</button>
+      <button class="chip" data-g="m">Masculinos</button>
+      <button class="chip" data-g="f">Femininos</button>
+      <button class="chip" data-g="u">Unissex</button>
     </div>
+    <div class="collection" id="classics"></div>
   </div>
 </section>
 
 <section class="section newsletter" id="contato">
   <div class="wrap">
-    <h2>Seja avisado no próximo lote</h2>
-    <p>Cada edição esgota rápido. Deixe seu e-mail e avisamos antes do lançamento.</p>
+    <h2>Seja avisado das novidades</h2>
+    <p>Deixe seu e-mail e avisamos quando chegarem novos perfumes.</p>
     <form class="news-form" id="news-form">
       <input type="email" placeholder="seu@email.com" required id="news-email">
       <button type="submit" class="btn btn-primary">Quero ser avisado</button>
@@ -281,12 +302,11 @@
   <div class="footer-grid">
     <div class="footer-col">
       <div class="brand">VÉRT<span style="color:var(--amber-bright)">I</span>CE</div>
-      <p style="max-width:26ch; margin-top:0.6rem;">Perfumaria de nicho, produzida em pequenos lotes.</p>
+      <p style="max-width:26ch; margin-top:0.6rem;">Perfumes famosos, escolhidos com cuidado.</p>
     </div>
     <div class="footer-col">
       <h4>Loja</h4>
-      <a href="#colecao">Coleção</a>
-      <a href="#historia">Nossa história</a>
+      <a href="#classicos">Perfumes</a>
     </div>
     <div class="footer-col">
       <h4>Atendimento</h4>
@@ -303,89 +323,139 @@
     <h3 class="serif">Sua sacola</h3>
     <button id="cart-close">&times;</button>
   </div>
+  <div class="ship" id="ship"></div>
   <div id="cart-items"></div>
   <div class="cart-total">
     <span>Total</span>
     <span id="cart-total-value">R$ 0</span>
   </div>
+  <button class="btn btn-primary checkout" id="checkout">Finalizar pelo WhatsApp</button>
 </aside>
 
 <script>
-  const fragrances = [
-    { num: '01', name: 'Fumée de Bois', notes: 'fumaça, cedro, vetiver', price: 429 },
-    { num: '02', name: 'Iris Nocturne', notes: 'íris, almíscar branco, ambreta', price: 389 },
-    { num: '03', name: 'Ambre Gris', notes: 'âmbar cinza, baunilha, labdanum', price: 459 },
-    { num: '04', name: 'Cuir Sauvage', notes: 'couro, cardamomo, fumo doce', price: 469 },
-    { num: '05', name: 'Fleur de Sel', notes: 'sal marinho, jasmim, algas', price: 399 },
-    { num: '06', name: 'Résine Noire', notes: 'resina, incenso, patchouli', price: 439 },
-  ];
+  const WHATS = '5561900000000'; // troque pelo seu WhatsApp: 55 + DDD + número
+  const FREE = 499;
+  const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
 
-  const collectionEl = document.getElementById('collection');
-  fragrances.forEach((f, i) => {
-    const card = document.createElement('div');
-    card.className = 'fragrance-card';
-    card.innerHTML = `
-      <div class="card-visual"><div class="num">Nº ${f.num}</div></div>
-      <div class="card-name serif">${f.name}</div>
-      <div class="card-notes">${f.notes}</div>
+    // Preços de exemplo: ajuste ao seu valor. Fotos: salve em img/<id>.jpg
+  const classics = [
+    { id: 'sauvage', brand: 'Dior', name: 'Sauvage EDP 100ml', g: 'm', notes: 'bergamota, pimenta, ambroxan', price: 749, tag: 'Mais vendido' },
+    { id: 'bleu', brand: 'Chanel', name: 'Bleu de Chanel EDP 100ml', g: 'm', notes: 'cítricos, incenso, cedro', price: 819 },
+    { id: 'aventus', brand: 'Creed', name: 'Aventus 100ml', g: 'm', notes: 'abacaxi, bétula, almíscar', price: 2490, tag: 'Nicho' },
+    { id: 'n5', brand: 'Chanel', name: 'Nº 5 EDP 100ml', g: 'f', notes: 'aldeídos, ylang-ylang, sândalo', price: 899 },
+    { id: 'libre', brand: 'Yves Saint Laurent', name: 'Libre EDP 90ml', g: 'f', notes: 'lavanda, flor de laranjeira, baunilha', price: 779, tag: 'Mais vendido' },
+    { id: 'lavie', brand: 'Lancôme', name: 'La Vie Est Belle 100ml', g: 'f', notes: 'íris, patchouli, praliné', price: 689 },
+    { id: 'good', brand: 'Carolina Herrera', name: 'Good Girl 80ml', g: 'f', notes: 'amêndoa, tuberosa, fava-tonka', price: 629 },
+    { id: 'baccarat', brand: 'Maison Francis Kurkdjian', name: 'Baccarat Rouge 540 70ml', g: 'u', notes: 'jasmim, açafrão, cedro', price: 2190, tag: 'Nicho' },
+    { id: 'million', brand: 'Paco Rabanne', name: '1 Million 100ml', g: 'm', notes: 'mandarina, canela, couro', price: 489 },
+  ];
+  const ALL = classics;
+
+  const BOTTLE = '<svg viewBox="0 0 60 100" fill="none" stroke="#b5763a" stroke-width="1.5"><rect x="24" y="4" width="12" height="12" rx="2"/><rect x="27" y="16" width="6" height="8"/><rect x="8" y="24" width="44" height="72" rx="6"/><rect x="16" y="52" width="28" height="22" rx="2"/></svg>';
+  function fb(img){
+    const d = document.createElement('div');
+    d.className = 'bottle'; d.innerHTML = BOTTLE;
+    img.replaceWith(d);
+  }
+
+  function card(p){
+    const vis = p.own
+      ? `<div class="card-visual"><div class="num">Nº ${p.num}</div></div>`
+      : `<div class="card-visual photo"><img src="img/${p.id}.jpg" alt="${p.brand} ${p.name}" loading="lazy" onerror="fb(this)"></div>`;
+    return `<div class="fragrance-card">
+      ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+      ${vis}
+      ${p.brand ? `<div class="card-brand">${p.brand}</div>` : ''}
+      <div class="card-name serif">${p.name}</div>
+      <div class="card-notes">${p.notes}</div>
       <div class="card-footer">
-        <div class="card-price">R$ ${f.price}</div>
-        <button class="add-btn" data-index="${i}">Adicionar</button>
+        <div><div class="card-price">${brl(p.price)}</div><div class="card-inst">10x de ${brl(Math.round(p.price / 10))}</div></div>
+        <button class="add-btn" data-id="${p.id}">Adicionar</button>
       </div>
-    `;
-    collectionEl.appendChild(card);
+    </div>`;
+  }
+
+  const classicsEl = document.getElementById('classics');
+  function showClassics(g){
+    classicsEl.innerHTML = classics.filter(p => g === 'all' || p.g === g).map(card).join('');
+  }
+  showClassics('all');
+  document.getElementById('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    showClassics(b.dataset.g);
   });
 
-  // carrinho
+  // carrinho (guardado no navegador)
   let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('vertice-cart') || '[]').filter(i => ALL.some(p => p.id === i.id)); } catch(e){}
   const cartDrawer = document.getElementById('cart-drawer');
   const overlay = document.getElementById('overlay');
-  const cartCount = document.getElementById('cart-count');
   const cartItemsEl = document.getElementById('cart-items');
-  const cartTotalEl = document.getElementById('cart-total-value');
 
   function renderCart(){
-    cartCount.textContent = cart.length;
-    if(cart.length === 0){
-      cartItemsEl.innerHTML = '<div class="cart-empty">Sua sacola está vazia.</div>';
-    } else {
-      cartItemsEl.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <span>${item.name}</span>
-          <span>R$ ${item.price}</span>
-        </div>
-      `).join('');
-    }
-    const total = cart.reduce((sum, i) => sum + i.price, 0);
-    cartTotalEl.textContent = 'R$ ' + total;
+    const count = cart.reduce((n, i) => n + i.qty, 0);
+    const total = cart.reduce((n, i) => n + i.qty * ALL.find(p => p.id === i.id).price, 0);
+    document.getElementById('cart-count').textContent = count;
+    cartItemsEl.innerHTML = cart.length ? cart.map(i => {
+      const p = ALL.find(x => x.id === i.id);
+      return `<div class="cart-item"><span class="nm">${p.name}<br><small>${brl(p.price)}</small></span>
+        <span class="qty"><button data-act="dec" data-id="${i.id}" aria-label="Diminuir">−</button>${i.qty}<button data-act="inc" data-id="${i.id}" aria-label="Aumentar">+</button></span></div>`;
+    }).join('') : '<div class="cart-empty">Sua sacola está vazia.</div>';
+    document.getElementById('cart-total-value').textContent = brl(total);
+    const left = FREE - total;
+    document.getElementById('ship').innerHTML = total === 0 ? 'Frete grátis acima de ' + brl(FREE)
+      : (left > 0 ? `Faltam ${brl(left)} para o frete grátis` : 'Você ganhou frete grátis')
+        + `<div class="bar"><i style="width:${Math.min(100, total / FREE * 100)}%"></i></div>`;
+    document.getElementById('checkout').disabled = !cart.length;
+    try { localStorage.setItem('vertice-cart', JSON.stringify(cart)); } catch(e){}
   }
 
-  collectionEl.addEventListener('click', (e) => {
-    if(e.target.classList.contains('add-btn')){
-      const idx = e.target.dataset.index;
-      cart.push(fragrances[idx]);
-      renderCart();
-      openCart();
+  function toast(msg){
+    let t = document.getElementById('toast');
+    if(!t){ t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  document.addEventListener('click', e => {
+    const add = e.target.closest('.add-btn');
+    if(add){
+      const id = add.dataset.id, it = cart.find(i => i.id === id);
+      it ? it.qty++ : cart.push({ id, qty: 1 });
+      renderCart(); toast(ALL.find(p => p.id === id).name + ' na sacola');
+    }
+    const q = e.target.closest('[data-act]');
+    if(q){
+      const it = cart.find(i => i.id === q.dataset.id);
+      it.qty += q.dataset.act === 'inc' ? 1 : -1;
+      cart = cart.filter(i => i.qty > 0); renderCart();
     }
   });
 
-  function openCart(){
-    cartDrawer.classList.add('open');
-    overlay.classList.add('show');
-  }
-  function closeCart(){
-    cartDrawer.classList.remove('open');
-    overlay.classList.remove('show');
-  }
-
+  function openCart(){ cartDrawer.classList.add('open'); overlay.classList.add('show'); }
+  function closeCart(){ cartDrawer.classList.remove('open'); overlay.classList.remove('show'); }
   document.getElementById('cart-toggle').addEventListener('click', openCart);
   document.getElementById('cart-close').addEventListener('click', closeCart);
   overlay.addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeCart(); });
+
+  document.getElementById('checkout').addEventListener('click', () => {
+    const lines = cart.map(i => { const p = ALL.find(x => x.id === i.id); return `${i.qty}x ${p.brand ? p.brand + ' ' : ''}${p.name} - ${brl(p.price * i.qty)}`; });
+    const total = cart.reduce((n, i) => n + i.qty * ALL.find(p => p.id === i.id).price, 0);
+    const msg = `Olá! Quero finalizar este pedido:\n${lines.join('\n')}\nTotal: ${brl(total)}`;
+    window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // menu mobile
+  const links = document.querySelector('.navlinks');
+  document.getElementById('menu-toggle').addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', () => links.classList.remove('open'));
 
   // newsletter
-  document.getElementById('news-form').addEventListener('submit', (e) => {
+  document.getElementById('news-form').addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('news-msg').textContent = 'Pronto! Você será avisado no próximo lote.';
+    document.getElementById('news-msg').textContent = 'Pronto! Você será avisado das novidades.';
     document.getElementById('news-email').value = '';
   });
 
