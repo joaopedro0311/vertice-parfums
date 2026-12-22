@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar — VÉRTICE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#15130f; --ink-soft:#211d17; --parchment:#ece5d8; --amber:#b5763a; --amber-bright:#d99a5b; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ min-height:100vh; display:grid; place-items:center; padding:2rem 6vw; font-family:'Jost',sans-serif; font-weight:300; color:var(--parchment);
+    background: radial-gradient(ellipse at 50% 0%, rgba(217,154,91,0.14), transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(92,89,64,0.12), transparent 60%), var(--ink); }
+  .sky{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .star{ position:absolute; border-radius:50%; background:var(--parchment); opacity:var(--o1); animation:tw var(--d) ease-in-out var(--dl) infinite; }
+  .star.big{ box-shadow:0 0 6px rgba(236,229,216,0.45); }
+  @keyframes tw{ 0%,100%{ opacity:var(--o1); } 50%{ opacity:var(--o2); } }
+  .login{ position:relative; z-index:1; width:100%; max-width:400px; text-align:center; }
+  .orbits{ width:min(260px,70vw); display:block; margin:0 auto 0.4rem; overflow:visible; }
+  .orbit{ transform-origin:150px 150px; animation:spin var(--s) linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .brand{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; letter-spacing:0.5em; padding-left:0.5em; }
+  .brand span{ color:var(--amber-bright); }
+  .phrase{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.25rem; color:rgba(236,229,216,0.75); margin:1rem 0 2rem; }
+  form{ text-align:left; background:rgba(33,29,23,0.88); border:1px solid rgba(236,229,216,0.1); padding:2.2rem 2rem; }
+  label{ display:block; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber-bright); margin-bottom:0.4rem; }
+  .field{ position:relative; margin-bottom:1.6rem; }
+  input{ width:100%; background:none; border:none; border-bottom:1px solid rgba(236,229,216,0.3); color:var(--parchment); font:inherit; font-size:1rem; padding:0.5rem 0; }
+  input:focus{ outline:none; border-bottom-color:var(--amber-bright); }
+  .toggle{ position:absolute; right:0; bottom:0.5rem; background:none; border:none; color:rgba(236,229,216,0.6); font:inherit; font-size:0.8rem; cursor:pointer; }
+  .error{ min-height:1.2rem; font-size:0.85rem; color:#e0836b; margin:-0.6rem 0 1rem; }
+  button.enter{ width:100%; background:var(--amber-bright); color:var(--ink); border:none; padding:0.9rem; font:inherit; font-weight:500; letter-spacing:0.08em; cursor:pointer; }
+  button.enter:hover{ background:var(--parchment); }
+  .back{ display:inline-block; margin-top:1.6rem; font-size:0.85rem; color:rgba(236,229,216,0.6); text-decoration:none; }
+  .back:hover{ color:var(--amber-bright); }
+  :focus-visible{ outline:2px solid var(--amber-bright); outline-offset:3px; }
+  @media (prefers-reduced-motion:reduce){ .star,.orbit{ animation:none; } }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="login">
+  <svg class="orbits" viewBox="0 0 300 300" role="img" aria-label="Logo Vértice cercada por órbitas e estrelas">
+    <g class="orbit" style="--s:40s"><circle cx="150" cy="150" r="48" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.3"/>
+      <circle cx="191.6" cy="174" r="2.2" fill="#ece5d8"/><circle cx="104.9" cy="133.6" r="1.8" fill="#ece5d8"/></g>
+    <g class="orbit" style="--s:70s;animation-direction:reverse"><circle cx="150" cy="150" r="82" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.25"/>
+      <circle cx="202.7" cy="87.2" r="2.5" fill="#ece5d8"/><circle cx="72.9" cy="122" r="2.5" fill="#ece5d8"/><circle cx="109" cy="221" r="2.5" fill="#ece5d8"/></g>
+    <g class="orbit" style="--s:110s"><circle cx="150" cy="150" r="118" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.25" stroke-dasharray="3 5"/>
+      <circle cx="260.9" cy="109.6" r="2.5" fill="#ece5d8"/><circle cx="47.8" cy="209" r="2.5" fill="#ece5d8"/><circle cx="209" cy="252.2" r="2" fill="#ece5d8"/>
+      <circle cx="109.6" cy="39.1" r="4" fill="#d99a5b"/><circle cx="109.6" cy="39.1" r="10" fill="none" stroke="#d99a5b" stroke-width="0.7" opacity="0.45"/></g>
+    <path d="M128 120 L150 172 L172 120" fill="none" stroke="#ece5d8" stroke-width="1.5"/>
+    <line x1="150" y1="172" x2="150" y2="136" stroke="#d99a5b" stroke-width="1.5"/>
+    <circle cx="150" cy="128" r="3.5" fill="#d99a5b"/>
+  </svg>
+  <div class="brand">VÉRT<span>I</span>CE</div>
+  <p class="phrase">Toda grande fragrância começa em um ponto.</p>
+
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="user">Usuário</label>
+      <input id="user" name="user" type="text" autocomplete="username" autofocus>
+    </div>
+    <div class="field">
+      <label for="pass">Senha</label>
+      <input id="pass" name="pass" type="password" autocomplete="current-password">
+      <button type="button" class="toggle" id="toggle" aria-label="Mostrar senha">mostrar</button>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+    <button type="submit" class="enter">Entrar</button>
+  </form>
+  <a class="back" href="index.html">← Voltar à loja</a>
+</main>
+
+<script>
+  const sky = document.getElementById('sky');
+  for (let i = 0; i < 140; i++) {
+    const s = document.createElement('i');
+    const big = Math.random() < 0.08;
+    const z = big ? 2.4 : 0.8 + Math.random() * 1.2;
+    s.className = 'star' + (big ? ' big' : '');
+    s.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;`
+      + `--o1:${(0.2 + Math.random() * 0.3).toFixed(2)};--o2:${(0.6 + Math.random() * 0.4).toFixed(2)};`
+      + `--d:${(3 + Math.random() * 5).toFixed(1)}s;--dl:-${(Math.random() * 8).toFixed(1)}s;`
+      + (Math.random() < 0.12 ? 'background:#d99a5b;' : '');
+    sky.appendChild(s);
+  }
+
+  const pass = document.getElementById('pass');
+  document.getElementById('toggle').addEventListener('click', e => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    e.target.textContent = show ? 'ocultar' : 'mostrar';
+    e.target.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+  });
+
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const user = document.getElementById('user').value.trim();
+    const err = document.getElementById('error');
+    if (!user || !pass.value) { err.textContent = 'Preencha o usuário e a senha.'; return; }
+    // ATENÇÃO: este login é só visual. Não há verificação real de senha,
+    // pois um site no GitHub Pages não tem servidor. Não coloque senhas reais aqui.
+    try { sessionStorage.setItem('vertice-user', user); } catch (x) {}
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
+<script>if(!sessionStorage.getItem('vertice-user')) location.replace('login.html');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VÉRTICE — Perfumes</title>
 <meta name="description" content="Os perfumes mais desejados do mundo, com frete grátis acima de R$ 499.">
@@ -234,9 +235,24 @@
     .logo-mark{ width:42%; margin:0 auto 2rem; }
   .logo-word{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; letter-spacing:0.5em; padding-left:0.5em; }
   .logo-word span{ color:var(--amber-bright); }
+  /* CÉU ESTRELADO + ÓRBITAS */
+  .sky{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
+  .star{ position:absolute; border-radius:50%; background:var(--parchment); opacity:var(--o1); animation:tw var(--d) ease-in-out var(--dl) infinite; }
+  .star.big{ box-shadow:0 0 6px rgba(236,229,216,0.45); }
+  @keyframes tw{ 0%,100%{ opacity:var(--o1); } 50%{ opacity:var(--o2); } }
+  .orbits{ width:86%; display:block; margin:0 auto 0.6rem; overflow:visible; }
+  .orbit{ transform-origin:150px 150px; animation:spin var(--s) linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hero{ background: radial-gradient(ellipse 60% 50% at 78% 30%, rgba(181,118,58,0.22), transparent 65%); }
+  .flask{ background:none; border:none; }
+  .flask::before{ display:none; }
+  .flask-label{ width:100%; }
+  .fragrance-card{ background:rgba(33,29,23,0.82); }
+  @media (prefers-reduced-motion:reduce){ .star,.orbit{ animation:none; } }
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true"></div>
 
 <div class="announce">Frete grátis acima de R$ 499 · em até 10x sem juros</div>
 <header>
@@ -257,29 +273,37 @@
   <div class="hero-grid">
     <div>
       <div class="hero-eyebrow">Os perfumes mais desejados</div>
-      <h1>Os perfumes que você já quer usar.</h1>
+      <h1>Perfume bom deixa marca.</h1>
       <p>Escolha seus favoritos, monte a sacola e finalize o pedido pelo WhatsApp.</p>
       <div class="hero-cta">
         <a href="#classicos" class="btn btn-primary">Ver perfumes</a>
         <a href="#contato" class="btn btn-ghost">Fale conosco</a>
       </div>
     </div>
-          <div class="flask-label">
-        <svg class="logo-mark" viewBox="0 0 200 190" role="img" aria-label="Logo Vértice">
-          <path d="M36 20 L100 170 L164 20" fill="none" stroke="#ece5d8" stroke-width="1.5"/>
-          <line x1="100" y1="170" x2="100" y2="46" stroke="#d99a5b" stroke-width="1.5"/>
-          <circle cx="100" cy="32" r="5" fill="#d99a5b"/>
-          <circle cx="100" cy="32" r="13" fill="none" stroke="#d99a5b" stroke-width="0.8" opacity="0.45"/>
+<div class="flask">
+      <div class="flask-label">
+        <svg class="orbits" viewBox="0 0 300 300" role="img" aria-label="Logo Vértice cercada por órbitas e estrelas">
+          <g class="orbit" style="--s:40s"><circle cx="150" cy="150" r="48" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.3"/>
+            <circle cx="191.6" cy="174" r="2.2" fill="#ece5d8"/><circle cx="104.9" cy="133.6" r="1.8" fill="#ece5d8"/></g>
+          <g class="orbit" style="--s:70s;animation-direction:reverse"><circle cx="150" cy="150" r="82" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.25"/>
+            <circle cx="202.7" cy="87.2" r="2.5" fill="#ece5d8"/><circle cx="72.9" cy="122" r="2.5" fill="#ece5d8"/><circle cx="109" cy="221" r="2.5" fill="#ece5d8"/></g>
+          <g class="orbit" style="--s:110s"><circle cx="150" cy="150" r="118" fill="none" stroke="#ece5d8" stroke-width="0.6" opacity="0.25" stroke-dasharray="3 5"/>
+            <circle cx="260.9" cy="109.6" r="2.5" fill="#ece5d8"/><circle cx="47.8" cy="209" r="2.5" fill="#ece5d8"/><circle cx="209" cy="252.2" r="2" fill="#ece5d8"/>
+            <circle cx="109.6" cy="39.1" r="4" fill="#d99a5b"/><circle cx="109.6" cy="39.1" r="10" fill="none" stroke="#d99a5b" stroke-width="0.7" opacity="0.45"/></g>
+          <path d="M128 120 L150 172 L172 120" fill="none" stroke="#ece5d8" stroke-width="1.5"/>
+          <line x1="150" y1="172" x2="150" y2="136" stroke="#d99a5b" stroke-width="1.5"/>
+          <circle cx="150" cy="128" r="3.5" fill="#d99a5b"/>
         </svg>
         <div class="logo-word">VÉRT<span>I</span>CE</div>
       </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="classicos">
   <div class="wrap">
     <div class="section-head">
-      <h2>Os clássicos que todo mundo procura</h2>
+      <h2>Campeões de elogio</h2>
       <p>Perfumes conhecidos, para quem quer acertar na escolha.</p>
     </div>
     <div class="chips" id="chips">
@@ -468,5 +492,19 @@
   renderCart();
 </script>
 
+<script>
+  const sky = document.getElementById('sky');
+  for (let i = 0; i < 140; i++) {
+    const t = document.createElement('i');
+    const big = Math.random() < 0.08;
+    const z = big ? 2.4 : 0.8 + Math.random() * 1.2;
+    t.className = 'star' + (big ? ' big' : '');
+    t.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;`
+      + `--o1:${(0.2 + Math.random() * 0.3).toFixed(2)};--o2:${(0.6 + Math.random() * 0.4).toFixed(2)};`
+      + `--d:${(3 + Math.random() * 5).toFixed(1)}s;--dl:-${(Math.random() * 8).toFixed(1)}s;`
+      + (Math.random() < 0.12 ? 'background:#d99a5b;' : '');
+    sky.appendChild(t);
+  }
+</script>
 </body>
 </html>
